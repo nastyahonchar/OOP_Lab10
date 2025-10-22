@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 
 public class Person
 {
@@ -9,7 +8,7 @@ public class Person
 
     public Person(string name, int age)
     {
-        if (string.IsNullOrWhiteSpace(name) || !Regex.IsMatch(name, @"^[A-Za-z0-9]+$") || name.Length > 50)
+        if (string.IsNullOrWhiteSpace(name) || !name.All(char.IsLetterOrDigit) || name.Length > 50)
         {
             throw new ArgumentException("Invalid name.");
         }
